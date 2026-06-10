@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "CUDE: Causal Uncertainty-Decomposed Ensemble Learning for Confounding-Aware Skin Cancer Detection"
+message: "If you use this repository, please cite the associated manuscript."
+type: software
+authors:
+  - family-names: "To be completed"
+    given-names: "Author"
+year: 2026
+license: MIT
+repository-code: "https://github.com/<user>/<repo>"
+keywords:
+  - skin cancer detection
+  - dermoscopy
+  - causal inference
+  - uncertainty quantification
+  - ensemble learning
+  - ISIC 2019

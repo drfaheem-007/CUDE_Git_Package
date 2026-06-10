@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cude-dermoscopy"
+version = "0.1.0"
+description = "Causal uncertainty-decomposed ensemble for confounding-aware dermoscopic skin cancer detection"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "CUDE Authors"}]
+
+[tool.setuptools.packages.find]
+where = ["src"]

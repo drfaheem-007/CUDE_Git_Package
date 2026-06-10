@@ -1,0 +1,56 @@
+project: CUDE_ISIC2019
+seed: 42
+data:
+  source: ISIC_2019_Challenge_training_collection
+  official_dataset_pages:
+    - https://challenge.isic-archive.com/data/
+    - https://challenge.isic-archive.com/landing/2019/
+    - https://api.isic-archive.com/collections/65/
+  manifest: data/processed/isic2019_manifest.csv
+  image_size: 256
+  normalization: [-1, 1]
+  classes: [MEL, NV, BCC, AK, BKL, DF, VASC, SCC]
+  labelled_images_official_training_collection: 25331
+  split_protocol: stratified_internal_split_from_labelled_isic2019_training_data
+  train_size: 0.70
+  val_size: 0.10
+  test_size: 0.20
+  note: >
+    This reviewer-safe package does not claim a separate labelled 12,000-image
+    official test set. If authors later use an external/official hidden test set,
+    its documented source and split file should be added.
+augmentation:
+  horizontal_flip: true
+  rotation_degrees: 30
+  color_jitter: true
+svae:
+  z_c_dim: 128
+  z_n_dim: 64
+  epochs: 200
+  beta_kl: 1.0
+  lambda_orthogonality: 0.1
+  lambda_adversarial: 0.5
+experts:
+  epochs: 100
+  mc_dropout_passes: 30
+  causal_vit: vit_tiny_patch16_224
+  cross_resnet: resnet18
+  nuisance_gnn_hidden: 128
+fusion:
+  epochs: 50
+  dirichlet_min_evidence: 1.0e-6
+  backdoor_samples_per_batch: 4
+optim:
+  optimizer: AdamW
+  lr_svae: 1.0e-4
+  lr_experts: 3.0e-4
+  lr_fusion: 1.0e-4
+  weight_decay: 1.0e-4
+  scheduler: cosine_annealing
+evaluation:
+  metrics: [balanced_accuracy, auroc, sensitivity, specificity, ece, brier_score, nll]
+  corruption_types: [hair_masks, measurement_scales, light_reflections]
+  corruption_clean_images: 500
+  runs: 5
+  significance_test: paired_t_test_bonferroni
+  deferral_rates: [0.10, 0.20]
